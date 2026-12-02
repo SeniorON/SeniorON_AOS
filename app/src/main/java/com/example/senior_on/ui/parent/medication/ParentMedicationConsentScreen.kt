@@ -43,9 +43,9 @@ internal fun ParentMedicationConsentScreen(
             SeniorConsentTermsRow { terms.value = true }
             Column(Modifier.fillMaxWidth().background(SeniorOnColors.White, RoundedCornerShape(SeniorOnRadius.Medium)).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                ConsentDetail("어떤 정보를 사용하나요?", "약 이름과 복용 시간, 복용 기록, 병원 정보를 사용해요.")
+                ConsentDetail("어떤 정보를 사용하나요?", "약 이름·성분명, 복용 시간·기간·반복 일정과 복용 기록, 병원명·진료과·진료 일정 및 알림 설정을 사용해요.")
                 HorizontalDivider(color = SeniorOnColors.Gray200)
-                ConsentDetail("어디에 사용하나요?", "복약 알림과 복용 기록·병원 정보 관리에 사용하고, 연결된 보호자에게 복약 여부를 알려드려요.")
+                ConsentDetail("어디에 사용하나요?", "복약·진료 알림과 기록 관리에 사용해요. 가족으로 연결된 주·보조 담당자는 위 복약·진료 정보와 복용 기록을 확인하고 등록·수정할 수 있어요.")
                 HorizontalDivider(color = SeniorOnColors.Gray200)
                 ConsentDetail("언제까지 보관하나요?", "회원 탈퇴 시 또는 해당 정보를 삭제할 때까지 보관해요.")
             }

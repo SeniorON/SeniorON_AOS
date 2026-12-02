@@ -288,6 +288,26 @@ fun SettingsTabRoute(
     var destination by rememberSaveable(sessionKey) {
         mutableStateOf(SettingsDestination.Main)
     }
+    settingsUiState.withdrawRestrictionCode?.let { code ->
+        com.example.senior_on.ui.common.component.SettingsConfirmBottomDialog(
+            onDismiss = viewModel::consumeWithdrawError,
+            title = androidx.compose.ui.text.AnnotatedString("탈퇴 전 확인해 주세요"),
+            description = if (code == "USER409_7")
+                "다른 담당자에게 주담당자 권한을 넘긴 뒤 탈퇴할 수 있어요. 가족탭에서 변경해 주세요.\n\n해결하기 어렵다면 도움말·문의로 알려 주세요."
+            else
+                "다른 보호자를 초대해 주담당자 권한을 넘기거나, 시니어가 탈퇴한 뒤 다시 시도해 주세요.\n\n시니어가 한 번도 연결하지 않았고 다른 구성원이 없다면, 설정의 ‘연결된 기기’에서 연결을 해제해 주세요.",
+            descriptionAnnotated = null,
+            cancelText = "확인",
+            confirmText = "도움말·문의",
+            confirmBackgroundColor = SeniorOnColors.Primary600,
+            onConfirm = {
+                viewModel.consumeWithdrawError()
+                destination = SettingsDestination.HelpInquiry
+            },
+            dialogHeight = 360.dp,
+            style = com.example.senior_on.ui.common.component.SettingsBottomDialogStyle(wrapContentHeight = true),
+        )
+    }
     val inquiryState by inquiryViewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(inquiryState.openPage) {
         if (inquiryState.openPage != null && destination != SettingsDestination.Feedback) {
@@ -664,6 +684,7 @@ fun SettingsScreen(
     profileLoadError: String? = null,
     onProfileRetry: () -> Unit = {},
 ) {
+    val onPrivacyPolicyClick = com.example.senior_on.ui.common.rememberPrivacyPolicyAction()
     var showProfilePhotoSheet by rememberSaveable { mutableStateOf(false) }
     var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
     var showWithdrawDialog by rememberSaveable { mutableStateOf(false) }
@@ -723,6 +744,10 @@ fun SettingsScreen(
                     SettingsMenuItem(
                         label = "의견 보내기",
                         onClick = onFeedbackClick
+                    ),
+                    SettingsMenuItem(
+                        label = "개인정보처리방침",
+                        onClick = onPrivacyPolicyClick
                     ),
                     SettingsMenuItem(
                         label = "로그아웃",

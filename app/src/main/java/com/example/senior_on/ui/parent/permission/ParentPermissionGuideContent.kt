@@ -30,7 +30,7 @@ fun ParentPermissionStep.guideContent(): ParentPermissionGuideContent = when (th
     )
     ParentPermissionStep.BackgroundLocation -> ParentPermissionGuideContent(
         "백그라운드 위치 엑세스 권한을\n항상 허용으로 설정해 주세요.", "항상 허용",
-        "앱을 사용하지 않는 중에도 긴급 상황에서\n시니어의 위치를 확인할 수 있도록 필요한 권한이에요.\n백그라운드 위치 엑세스 권한 사용에 동의하시면\n위치 권한을 ‘항상 허용’으로 변경해 주세요.",
+        "시니어On은 앱을 사용하지 않는 동안에도\n외출·귀가 감지와 긴급알림 위치 전달을 위해\n위치정보를 수집하고 연결된 보호자에게 공유해요.\n동의하시면 위치 권한을 ‘항상 허용’으로 변경해 주세요.",
         button = "동의하고 설정하기", mediaWidth = 262, mediaHeight = 230,
     )
     ParentPermissionStep.DefaultHome -> ParentPermissionGuideContent(

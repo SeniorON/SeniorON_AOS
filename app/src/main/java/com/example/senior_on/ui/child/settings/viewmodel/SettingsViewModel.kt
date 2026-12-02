@@ -19,6 +19,7 @@ data class SettingsUiState(
     val logoutCompleted: Boolean = false,
     val isWithdrawing: Boolean = false,
     val withdrawErrorMessage: String? = null,
+    val withdrawRestrictionCode: String? = null,
     val withdrawCompleted: Boolean = false,
 )
 
@@ -76,6 +77,7 @@ class SettingsViewModel(
                 it.copy(
                     isWithdrawing = true,
                     withdrawErrorMessage = null,
+                    withdrawRestrictionCode = null,
                     withdrawCompleted = false,
                 )
             }
@@ -93,9 +95,10 @@ class SettingsViewModel(
                 _uiState.update {
                     it.copy(
                         isWithdrawing = false,
+                        withdrawRestrictionCode = (throwable as? RemoteRequestException)?.code
+                            ?.takeIf { it == "USER409_7" || it == "USER409_8" },
                         withdrawErrorMessage = when ((throwable as? RemoteRequestException)?.code) {
-                            "USER409_7" -> "보조담당자에게 먼저 가족 연결을 해제해 달라고 요청해 주세요."
-                            "USER409_8" -> "등록된 시니어가 있어 탈퇴할 수 없어요."
+                            "USER409_7", "USER409_8" -> null
                             else -> throwable.message ?: "회원 탈퇴에 실패했습니다."
                         },
                     )
@@ -113,7 +116,7 @@ class SettingsViewModel(
     }
 
     fun consumeWithdrawError() {
-        _uiState.update { it.copy(withdrawErrorMessage = null) }
+        _uiState.update { it.copy(withdrawErrorMessage = null, withdrawRestrictionCode = null) }
     }
 
     fun consumeWithdrawCompleted() {

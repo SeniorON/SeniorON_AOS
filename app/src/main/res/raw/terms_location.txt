@@ -38,4 +38,4 @@ SOS 발생 위치의 주소 변환을 위해 카카오에 위도·경도를 전�
 제8조 (위치정보관리책임자)
 
 - 성명: 신연주
-- 이메일: senioron_official@naver.com
+- 이메일: senioron.official@gmail.com

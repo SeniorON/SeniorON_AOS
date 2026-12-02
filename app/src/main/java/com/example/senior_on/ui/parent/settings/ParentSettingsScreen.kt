@@ -21,6 +21,7 @@ fun ParentSettingsScreen(
     previewOnly: Boolean = false,
     onPhotoClick: (() -> Unit)? = null,
 ) {
+    val onPrivacyPolicyClick = com.example.senior_on.ui.common.rememberPrivacyPolicyAction()
     ParentSettingsScaffold("설정", onBackClick, modifier, centeredTitle = false, previewOnly = previewOnly,
         backgroundColor = SeniorOnColors.White, showHeaderShadow = true) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
@@ -34,6 +35,7 @@ fun ParentSettingsScreen(
             }
             Spacer(Modifier.height(16.dp))
             ParentSettingsSection("지원") {
+                ParentSettingsMenuRow("개인정보처리방침", onPrivacyPolicyClick, isSectionItem = true)
                 ParentSettingsMenuRow("로그아웃", { onConfirmAction(ParentSettingsConfirmation.Logout) }, isSectionItem = true)
                 ParentSettingsMenuRow("탈퇴하기", { onConfirmAction(ParentSettingsConfirmation.Withdraw) }, textColor = SeniorOnColors.Red300, isSectionItem = true)
             }
